@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Chủ đề";
+}
+
+@model btvn5.Models.ViewModels.HomeIndexVm
+
+<div class="page-header">
+    <div class="page-header__left">Chủ đề</div>
+    <div class="page-header__right"></div>
+</div>
+
+<div class="row g-3">
+    <aside class="col-12 col-md-3">
+        <div class="panel">
+            <div class="panel__title">Chủ đề</div>
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action @(Model.SelectedCategoryId is null ? "active" : "")"
+                   asp-controller="Home" asp-action="Index">
+                    Tất cả (@Model.Books.Count)
+                </a>
+                @foreach (var c in Model.Categories)
+                {
+                    var count = Model.CategoryCounts.TryGetValue(c.CategoryId, out var n) ? n : 0;
+                    <a class="list-group-item list-group-item-action @(Model.SelectedCategoryId == c.CategoryId ? "active" : "")"
+                       asp-controller="Home" asp-action="Index" asp-route-categoryId="@c.CategoryId">
+                        @c.CategoryName (@count)
+                    </a>
+                }
+            </div>
+        </div>
+    </aside>
+
+    <section class="col-12 col-md-9">
+        <div class="row g-3">
+            @foreach (var b in Model.Books)
+            {
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="book-card">
+                        <div class="book-card__imgwrap">
+                            <img class="book-card__img" src="@b.Image" alt="@b.Title" />
+                        </div>
+                        <div class="book-card__body">
+                            <div class="book-card__title">@b.Title</div>
+                            <div class="book-card__meta">Tác giả: @b.Author</div>
+                            <div class="book-card__price">@btvn5.Models.BookDb.FormatVnd(b.Price)</div>
+                        </div>
+                        <div class="book-card__actions">
+                            <a class="btn btn-sm btn-outline-secondary"
+                               asp-controller="Home" asp-action="Details" asp-route-id="@b.Id">Chi tiết</a>
+                            <button class="btn btn-sm btn-success" type="button">Mua</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+</div>

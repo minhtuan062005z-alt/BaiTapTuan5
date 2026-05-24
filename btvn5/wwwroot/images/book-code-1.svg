@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320">
+  <rect x="8" y="8" width="224" height="304" rx="12" fill="#111827"/>
+  <rect x="24" y="24" width="192" height="272" rx="10" fill="#0b1220"/>
+  <text x="120" y="88" text-anchor="middle" font-family="Consolas, Segoe UI, Arial" font-size="14" fill="#9ca3af">Tr§n Minh</text>
+  <text x="120" y="140" text-anchor="middle" font-family="Segoe UI, Arial" font-size="24" font-weight="800" fill="#f9fafb">JAVA</text>
+  <text x="120" y="172" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="#f9fafb">CN B¢N ’ NÂNG CAO</text>
+  <text x="120" y="230" text-anchor="middle" font-family="Consolas, Segoe UI, Arial" font-size="16" fill="#22c55e">&lt;/&gt;</text>
+  <rect x="56" y="248" width="128" height="12" rx="6" fill="#1f2937"/>
+  <rect x="56" y="248" width="86" height="12" rx="6" fill="#22c55e"/>
+</svg>
+

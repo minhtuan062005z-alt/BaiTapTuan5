@@ -1,0 +1,48 @@
+@model btvn5.Models.Book
+@{
+    var categories = ViewData["Categories"] as IReadOnlyList<btvn5.Models.Category> ?? Array.Empty<btvn5.Models.Category>();
+}
+
+<div class="page-header">
+    <div class="page-header__left">Chủ đề</div>
+    <div class="page-header__right">THÔNG TIN CHI TIẾT SÁCH</div>
+</div>
+
+<div class="row g-3">
+    <aside class="col-12 col-md-3">
+        <div class="panel">
+            <div class="panel__title">Chủ đề</div>
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action"
+                   asp-controller="Home" asp-action="Index">Tất cả</a>
+                @foreach (var c in categories)
+                {
+                    <a class="list-group-item list-group-item-action @(Model.CategoryId == c.CategoryId ? "active" : "")"
+                       asp-controller="Home" asp-action="Index" asp-route-categoryId="@c.CategoryId">
+                        @c.CategoryName
+                    </a>
+                }
+            </div>
+        </div>
+    </aside>
+
+    <section class="col-12 col-md-9">
+        <div class="detail">
+            <div class="detail__imgwrap">
+                <img class="detail__img" src="@Model.Image" alt="@Model.Title" />
+            </div>
+            <div class="detail__body">
+                <div class="detail__title">@Model.Title</div>
+                <div class="detail__row"><span class="detail__label">Tác giả:</span> @Model.Author</div>
+                <div class="detail__row"><span class="detail__label">Mô tả:</span> @Model.Description</div>
+                <div class="detail__row"><span class="detail__label">Giá bán:</span> <span class="detail__price">@btvn5.Models.BookDb.FormatVnd(Model.Price)</span></div>
+
+                <div class="detail__actions">
+                    <button class="btn btn-primary" type="button">Mua ngay</button>
+                    <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Index">Quay lại</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
